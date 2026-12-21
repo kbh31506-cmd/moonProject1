@@ -1,0 +1,187 @@
+/* 1. 전체 기본 스타일 (메인 페이지와 동일한 톤앤매너) */
+body {
+    background-color: #f4f6f8;
+    font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+    color: #333333;
+    margin: 0;
+    padding: 30px 20px;
+}
+
+/* 2. 네비게이션 버튼 */
+nav {
+    margin-bottom: 20px;
+}
+
+.nav-btn {
+    display: inline-block;
+    color: #007bff;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.95rem;
+}
+
+.nav-btn:hover {
+    text-decoration: underline;
+}
+
+/* 3. 중앙 흰색 컨테이너 카드 */
+.container {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+/* 4. 상단 헤더 영역 */
+.header-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #e9ecef;
+    padding-bottom: 15px;
+}
+
+h1 {
+    font-size: 1.7rem;
+    color: #2c3e50;
+    margin: 0 0 5px 0;
+}
+
+.subtitle {
+    color: #6c757d;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+/* 등록 버튼 (초록색) */
+.btn-create {
+    display: inline-block;
+    padding: 10px 18px;
+    background-color: #2563eb;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    transition: background-color 0.2s;
+}
+
+.btn-create:hover {
+    background-color: #0842be;
+}
+
+/* 5. 테이블 스타일 */
+.table-wrapper {
+    overflow-x: auto; /* 화면이 좁아질 때 가로 스크롤 생성 */
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+th {
+    background-color: #f8f9fa;
+    color: #495057;
+    font-weight: 600;
+    padding: 12px 10px;
+    border-bottom: 2px solid #dee2e6;
+    text-align: center;
+    white-space: nowrap;
+}
+
+td {
+    padding: 12px 10px;
+    border-bottom: 1px solid #e9ecef;
+    text-align: center;
+    vertical-align: middle;
+    color: #495057;
+}
+
+tbody tr:hover {
+    background-color: #f1f5f9;
+}
+
+/* 프로필/증상 이미지 */
+.profile-img {
+    width: 44px;
+    height: 44px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 1px solid #dee2e6;
+}
+
+.no-img {
+    color: #adb5bd;
+}
+
+/* 카테고리 태그 스타일 */
+.badge {
+    display: inline-block;
+    background-color: #e9ecef;
+    color: #495057;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+}
+
+.date-text {
+    font-size: 0.8rem;
+    color: #868e96;
+}
+
+/* 6. 액션 버튼 (상세, 수정, 삭제) */
+.action-cell {
+    white-space: nowrap;
+}
+
+.inline-form {
+    display: inline;
+}
+
+.btn-action {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.btn-detail {
+    background-color: #e7f1ff;
+    color: #007bff;
+}
+
+.btn-detail:hover {
+    background-color: #d0e2ff;
+}
+
+.btn-edit {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+.btn-edit:hover {
+    background-color: #ffeeba;
+}
+
+.btn-delete {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.btn-delete:hover {
+    background-color: #f5c6cb;
+}
+
+.empty-msg {
+    padding: 40px;
+    color: #868e96;
+}

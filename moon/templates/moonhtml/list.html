@@ -1,0 +1,85 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>고객 상담 및 A/S 접수 관리</title>
+    <link rel="stylesheet" href="{% static 'style2.css' %}">
+</head>
+
+<body>
+    <!-- 상단 네비게이션 -->
+    <nav>
+        <a href="/" class="nav-btn">← 홈으로 이동</a>
+    </nav>
+
+    <!-- 메인 컨테이너 카드 -->
+    <div class="container">
+        <!-- 헤더 영역 -->
+        <div class="header-section">
+            <div>
+                <h1>A/S 접수 및 고객 정보 목록</h1>
+                <p class="subtitle">등록된 고객의 상담 접수 내역과 처리 상태를 관리합니다.</p>
+            </div>
+            <!-- 새 접수 건 등록 버튼 제거됨 -->
+        </div>
+
+        <!-- 데이터 테이블 -->
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>고객명</th>
+                        <th>연락처</th>
+                        <th>이메일</th>
+                        <th>제품/문의 카테고리</th>
+                        <th>증상/고장 사진</th>
+                        <th>처리 상태</th>
+                        <th>접수일시</th>
+                        <th>최종 수정 일시</th>
+                        <th>관리</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for m in members %}
+                    <tr>
+                        <td><strong>#{{ m.id }}</strong></td>
+                        <td><strong>{{ m.username }}</strong></td>
+                        <td>{{ m.phone|default_if_none:"-" }}</td>
+                        <td>{{ m.email }}</td>
+                        <td><span class="badge">{{ m.category }}</span></td>
+                        <td>
+                            {% if m.profile_image %}
+                            <img src="{{ m.profile_image }}" alt="첨부 이미지" class="profile-img">
+                            {% else %}
+                            <span class="no-img">-</span>
+                            {% endif %}
+                        </td>
+                        <td><span class="badge">{{ m.status }}</span></td>
+                        <td class="date-text">{{ m.created_at|default_if_none:"-" }}</td>
+                        <td class="date-text">{{ m.updated_at|default_if_none:"-" }}</td>
+                        <td class="action-cell">
+                            <a href="{% url 'moons:detail' m.id %}" class="btn-action btn-detail">상세</a>
+                            <a href="{% url 'moons:update_form' m.id %}" class="btn-action btn-edit">수정</a>
+                            <form action="{% url 'moons:delete' m.id %}" method="post" class="inline-form">
+                                {% csrf_token %}
+                                <button type="submit" class="btn-action btn-delete"
+                                    onclick="return confirm('해당 항목을 삭제하시겠습니까?')">삭제</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="10" class="empty-msg">등록된 A/S 접수 건이 없습니다.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+
+</html>

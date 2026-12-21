@@ -1,0 +1,62 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A/S 고객센터 - 관리 시스템</title>
+    <link rel="stylesheet" href="{% static 'style1.css' %}">
+</head>
+
+<body>
+
+    <!-- Top Navigation / Header -->
+    <header class="top-nav">
+        <div class="nav-container">
+            <span class="nav-logo">제품 A/S관리 홈페이지</span>
+        </div>
+    </header>
+
+    <!-- 메인 컨텐츠 영역 -->
+    <main class="container">
+
+        <!-- 타이틀 상자 -->
+        <section class="header-box">
+            <h1>A/S 정보 관리 시스템</h1>
+            <p class="author">담당자: <span>Moon</span></p>
+        </section>
+
+        <section class="card">
+            <div class="card-content">
+                <h2>신규 A/S 등록</h2>
+                <p>신규로 발생한 A/S 고장 문의 및 현장 접수건을 등록합니다.</p>
+            </div>
+            <!-- 신규 등록(create) 페이지로 이동하도록 링크 변경 -->
+            <a href="{% url 'moons:create_form' %}" class="btn-arrow" title="바로가기" aria-label="신규 접수">&rarr;</a>
+        </section>
+
+        <!-- 메뉴 카드 (A/S 접수 목록) -->
+        <section class="card">
+            <div class="card-content">
+                <h2>A/S 접수 목록</h2>
+                <p>접수된 A/S 건 및 처리 내역을 확인합니다.</p>
+            </div>
+            <!-- 동그란 화살표 버튼 -->
+            <a href="{% url 'moons:list' %}" class="btn-arrow" title="바로가기" aria-label="A/S 접수 목록 바로가기">&rarr;</a>
+        </section>
+
+        <section class="card">
+            <div class="card-content">
+                <h2>접수 및 처리 현황</h2>
+                <p>A/S 처리 현황 수 확인</p>
+            </div>
+            <!-- 동그란 화살표 버튼 -->
+            <a href="{% url 'moons:statis' %}" class="btn-arrow" title="바로가기" aria-label="처리 현황 및 통계">&rarr;</a>
+        </section>
+
+    </main>
+
+</body>
+
+</html>

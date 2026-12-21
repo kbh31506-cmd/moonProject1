@@ -1,0 +1,58 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>접수 및 처리 현황</title>
+    <!-- style5.css 연결 -->
+    <link rel="stylesheet" href="{% static 'style5.css' %}">
+</head>
+
+<body>
+
+    <!-- 상단 네비게이션 -->
+    <nav class="top-nav">
+        <div class="nav-container">
+            <a href="{% url 'moons:main' %}" class="nav-logo">A/S 관리 시스템</a>
+            <a href="{% url 'moons:main' %}" class="nav-back">&larr; 메인으로 돌아가기</a>
+        </div>
+    </nav>
+
+    <!-- 메인 컨테이너 -->
+    <div class="container">
+
+        <!-- 페이지 타이틀 헤더 -->
+        <div class="header-box">
+            <h1>접수 및 처리 현황</h1>
+            <p>전체 A/S 접수 및 처리 현황을 확인합니다.</p>
+        </div>
+
+        <!-- 요약 스탯 카드 (3열 배치) -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span class="stat-label">전체 접수 건수</span>
+                <span class="stat-value primary">{{ total_count }}건</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">처리중</span>
+                <span class="stat-value warning">{{ pending_count }}건</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">처리완료</span>
+                <span class="stat-value success">{{ completed_count }}건</span>
+            </div>
+        </div>
+
+        <!-- 하단 이동 버튼 그룹 -->
+        <div class="btn-group">
+            <a href="{% url 'moons:main' %}" class="btn btn-secondary">메인으로</a>
+            <a href="{% url 'moons:list' %}" class="btn btn-primary">전체 목록보기</a>
+        </div>
+
+    </div>
+
+</body>
+
+</html>

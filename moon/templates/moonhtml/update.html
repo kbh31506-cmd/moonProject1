@@ -1,0 +1,89 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>회원 정보 수정 - A/S 관리 시스템</title>
+    <!-- 외부 CSS 스타일시트 연결 -->
+    <link rel="stylesheet" href="{% static 'style3.css' %}">
+</head>
+
+<body>
+
+    <!-- 상단 네비게이션 -->
+    <nav class="top-nav">
+        <div class="nav-container">
+            <a href="{% url 'moons:list' %}" class="nav-logo">A/S 관리 시스템</a>
+            <a href="{% url 'moons:list' %}" class="nav-back">&larr; 목록으로 돌아가기</a>
+        </div>
+    </nav>
+
+    <!-- 메인 입력 폼 영역 -->
+    <div class="container">
+
+        <div class="header-box">
+            <h1>고객 정보 수정</h1>
+            <p>고객 정보 및 처리 상태를 수정합니다.</p>
+        </div>
+
+        <div class="form-card">
+            <form action="{% url 'moons:update' member.id %}" method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label for="username">고객명</label>
+                    <input type="text" id="username" name="username" class="form-control" value="{{ member.username }}"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">연락처</label>
+                    <input type="tel" id="phone" name="phone" class="form-control" value="{{ member.phone }}"
+                        placeholder="예시 정보를 입력하세요" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">이메일</label>
+                    <input type="email" id="email" name="email" class="form-control" value="{{ member.email }}"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">제품 카테고리</label>
+                    <input type="text" id="category" name="category" class="form-control"
+                        value="{{ member.category|default_if_none:'' }}" placeholder="예: 가전제품, IT기기">
+                </div>
+
+        <div class="form-group">
+            <label for="status">처리 상태</label>
+            <select id="status" name="status" class="form-control">
+            <option value="처리중" {% if member.status == '처리중' or member.status == '접수상태' or member.status == '처리중' %}selected{% endif %}>처리중</option>
+            <option value="처리완료" {% if member.status == '처리완료' %}selected{% endif %}>처리완료</option>
+            </select>
+        </div>
+
+                <div class="form-group">
+                    <label for="profile_image">증상/고장 사진 첨부</label>
+                    <input type="file" id="profile_image" name="profile_image" class="form-control" accept="image/*">
+                </div>
+
+                <div class="form-group">
+                    <label for="bio">관리자 의견</label>
+                    <textarea id="bio" name="bio" class="form-control" rows="4"
+                        placeholder="처리 내역 및 기타 특이사항을 입력하세요.">{{ member.bio|default_if_none:'' }}</textarea>
+                </div>
+
+                <div class="btn-group">
+                    <a href="{% url 'moons:list' %}" class="btn btn-secondary">취소</a>
+                    <button type="submit" class="btn btn-primary">수정 완료</button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+
+</body>
+
+</html>

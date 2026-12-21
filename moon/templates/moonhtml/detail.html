@@ -1,0 +1,124 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A/S 접수 상세보기</title>
+    <!-- style4.css 스타일시트 연결 -->
+    <link rel="stylesheet" href="{% static 'style4.css' %}">
+</head>
+
+<body>
+
+    <!-- 상단 네비게이션 -->
+    <nav class="top-nav">
+        <div class="nav-container">
+            <a href="{% url 'moons:list' %}" class="nav-logo">A/S 관리 시스템</a>
+            <a href="{% url 'moons:list' %}" class="nav-back">&larr; 목록으로 돌아가기</a>
+        </div>
+    </nav>
+
+    <!-- 메인 상세 컨테이너 -->
+    <div class="container">
+
+        <!-- 타이틀 헤더 -->
+        <div class="header-box">
+            <div class="title-area">
+                <h1>A/S 접수 상세보기</h1>
+                <span class="badge-id">ID #{{ member.id }}</span>
+            </div>
+            <p>등록된 A/S 접수 고객의 상세 정보를 확인합니다.</p>
+        </div>
+
+        <!-- 메인 상세 카드 -->
+        <div class="detail-card">
+
+            <!-- 1. 증상/고장 사진 섹션 -->
+            <section class="info-section">
+                <h2 class="section-title">증상/고장 사진</h2>
+                <div class="profile-box">
+                    {% if member.profile_image %}
+                    <img src="{{ member.profile_image }}" alt="증상/고장 사진" class="profile-img">
+                    {% else %}
+                    <div class="no-profile-box">
+                        <p>등록된 증상/고장 사진이 없습니다.</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </section>
+
+            <hr class="divider">
+
+            <!-- 2. 기본 인적사항 및 접수 정보 섹션 -->
+            <section class="info-section">
+                <h2 class="section-title">고객 및 접수 정보</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label">고객명</span>
+                        <span class="info-value">{{ member.username }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">연락처</span>
+                        <span class="info-value">{{ member.phone|default_if_none:"-" }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">이메일</span>
+                        <span class="info-value">{{ member.email }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">제품 카테고리</span>
+                        <span class="info-value highlight-job">{{ member.category|default_if_none:"-" }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">처리 상태</span>
+                        <span class="info-value">{{ member.status|default_if_none:"-" }}</span>
+                    </div>
+                </div>
+            </section>
+
+            <hr class="divider">
+
+            <!-- 3. 관리자 의견 섹션 -->
+            <section class="info-section">
+                <h2 class="section-title">관리자 의견</h2>
+                <div class="bio-box">
+                    {% if member.bio %}
+                    <p class="bio-text">{{ member.bio|linebreaksbr }}</p>
+                    {% else %}
+                    <p class="no-bio">작성된 관리자 의견이 없습니다.</p>
+                    {% endif %}
+                </div>
+            </section>
+
+            <hr class="divider">
+
+            <!-- 4. 접수 및 수정 일시 섹션 -->
+            <section class="info-section">
+                <h2 class="section-title">접수 일시 정보</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label">접수일시</span>
+                        <span class="info-value date-text">{{ member.created_at|default_if_none:"-" }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">최종 수정일시</span>
+                        <span class="info-value date-text">{{ member.updated_at|default_if_none:"-" }}</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 하단 버튼 그룹 -->
+            <div class="btn-group">
+                <a href="{% url 'moons:list' %}" class="btn btn-secondary">목록으로</a>
+                <a href="{% url 'moons:update_form' member.id %}" class="btn btn-primary">수정하기</a>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
