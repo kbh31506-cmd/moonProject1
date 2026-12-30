@@ -8,6 +8,18 @@
 | 신규 접수·사진 첨부 | 제품 분류와 증상, 사진을 등록합니다. 사진은 파일로 저장하고 DB에는 이미지 경로를 기록합니다. |
 | 상태 수정·현황 집계 | 처리 중과 처리 완료 상태를 수정하고, 현황 화면에서 건수를 확인합니다. |
 
+## 기능별 실제 시연
+
+고장 정보와 테스트용 사진을 등록하고 목록·상세에서 확인합니다.
+
+![신규 접수 실제 시연](https://raw.githubusercontent.com/kbh31506-cmd/kbh31506-cmd/9ae4850233c22398e36069fc92dcaa5d850b7b59/projects/service/docs/demo/runtime-20261230/01-register.gif)
+
+새 파일을 첨부하지 않고 상태를 바꾼 뒤 기존 사진을 확인합니다.
+
+![처리 상태 변경 및 사진 유지 실제 시연](https://raw.githubusercontent.com/kbh31506-cmd/kbh31506-cmd/9ae4850233c22398e36069fc92dcaa5d850b7b59/projects/service/docs/demo/runtime-20261230/02-status-retention.gif)
+
+2026.12.30 원본 Django 코드로 클라우드에서 실제 실행했습니다. MySQL 연결에 실패해 분리된 SQLite 테스트 DB와 가상 고객 데이터를 사용했습니다. 사진 경로와 파일 SHA-256 해시가 상태 변경 전후 동일했고, 상태 집계와 삭제 흐름도 확인했습니다. 이번 검증은 MySQL 환경의 재실행 성공을 의미하지 않습니다. [기능별 MP4 및 검증 범위](https://github.com/kbh31506-cmd/kbh31506-cmd/blob/portfolio-data/projects/service/docs/demo/README.md)
+
 ## 문제 해결
 
 - **상태만 수정해도 사진 유지:** 사진을 다시 첨부하지 않은 경우에는 기존 이미지 경로를 유지합니다. 새 파일이 있을 때만 경로를 교체합니다.
