@@ -71,4 +71,4 @@ Python과 MySQL이 필요합니다. 이 저장소는 로컬 시연용입니다. 
 
 원본 프로젝트에 있던 로컬 DB 접속값, 데이터, 첨부 파일, 가상환경은 공개본에 포함하지 않았습니다.
 
-[개별 포트폴리오 PDF](https://cdn.jsdelivr.net/gh/kbh31506-cmd/kbh31506-cmd@7d11a00fc3e6930d40e0ed524532b1f9eeb68fb4/projects/service/docs/portfolio/portfolio.pdf)
+[개별 포트폴리오 PDF](https://cdn.jsdelivr.net/gh/kbh31506-cmd/kbh31506-cmd@8ffd512eb58298bcceb80fff3e8642c4b8bf60ad/projects/service/docs/portfolio/portfolio.pdf)
